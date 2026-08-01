@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #121212;
+  --color-brown-dark: #2b2118;
+  --color-brown: #4e342e;
+  --color-bronze: #8b5e34;
+  --color-gold: #c89b3c;
+  --color-sand: #d9c3a5;
+  --color-ivory: #f7f4ed;
+  --color-leaf: #355e3b;
+  --color-ocher: #8b2e1c;
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 0.8s ease-out both;
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slow-zoom: slow-zoom 24s ease-in-out infinite alternate;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slow-zoom {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.12);
+    }
+  }
+}
+
+:root {
+  --background: #121212;
+  --foreground: #f7f4ed;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(200, 155, 60, 0.35);
+  color: #f7f4ed;
+}
+
+/* Foco visível consistente para navegação por teclado */
+:focus-visible {
+  outline: 2px solid #c89b3c;
+  outline-offset: 2px;
+}
+
+/* Barra de rolagem customizada */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+::-webkit-scrollbar-thumb {
+  background: #4e342e;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5e34;
+}
+
+/* Textura de fundo sutil estilo palha/terra */
+.bg-african-texture {
+  background-image: radial-gradient(
+      rgba(200, 155, 60, 0.06) 1px,
+      transparent 1px
+    ),
+    radial-gradient(rgba(217, 195, 165, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px, 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* Textura de madeira escura */
+.bg-wood {
+  background-image: repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.08) 0px,
+      rgba(0, 0, 0, 0.08) 2px,
+      transparent 2px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+.text-gradient-gold {
+  background: linear-gradient(
+    135deg,
+    #c89b3c 0%,
+    #e3c168 45%,
+    #8b5e34 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Painel de acessibilidade: pausar animações */
+* {
+  animation-play-state: var(--paused-animations, running) !important;
+  transition-play-state: var(--paused-animations, running) !important;
+}
+
+/* Painel de acessibilidade: alto contraste */
+html.high-contrast {
+  filter: contrast(1.25);
+}
+
+html.high-contrast body {
+  background: #000 !important;
+}
+
+html.high-contrast .bg-charcoal,
+html.high-contrast .bg-brown-dark,
+html.high-contrast .bg-brown {
+  background-color: #000 !important;
+}
+
+html.high-contrast .text-ivory,
+html.high-contrast .text-ivory\/85,
+html.high-contrast .text-ivory\/80,
+html.high-contrast .text-ivory\/75,
+html.high-contrast .text-ivory\/70,
+html.high-contrast .text-ivory\/60 {
+  color: #ffffff !important;
+}
+
+html.high-contrast .text-gold {
+  color: #ffd54f !important;
+}
+
+html.high-contrast a,
+html.high-contrast button {
+  outline-color: #ffd54f !important;
+}
