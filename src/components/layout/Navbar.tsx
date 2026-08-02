@@ -109,7 +109,10 @@ export function Navbar({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        setMega(null);
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -125,19 +128,20 @@ export function Navbar({
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
         scrolled
-          ? "bg-charcoal/90 backdrop-blur-md border-b border-gold/15 shadow-lg shadow-black/40"
+          ? "border-b border-gold/15 bg-charcoal/90 shadow-lg shadow-black/40 backdrop-blur-md"
           : "bg-gradient-to-b from-charcoal/80 to-transparent"
       )}
     >
       <nav
-        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex w-full max-w-[1600px] flex-row items-center justify-between gap-x-4 px-4 sm:px-6 lg:px-8"
         aria-label={dict.nav.openMenu}
       >
+        {/* Logo */}
         <Link
           href={p("/")}
-          className="flex items-center gap-3 py-4"
+          className="flex shrink-0 flex-row items-center gap-3 py-4"
           aria-label={`Ifá é Para Todos — ${dict.nav.home}`}
         >
           <Image
@@ -145,20 +149,21 @@ export function Navbar({
             alt="Logotipo Ifá é Para Todos"
             width={48}
             height={48}
-            className="h-11 w-auto"
+            className="h-11 w-auto shrink-0"
             priority
           />
-          <span className="hidden md:flex flex-col leading-tight">
-            <span className="font-display text-lg font-semibold text-gold">
+          <span className="hidden flex-col leading-tight md:flex">
+            <span className="whitespace-nowrap font-display text-lg font-semibold text-gold">
               Ifá é Para Todos
             </span>
-            <span className="text-[10px] uppercase tracking-[0.22em] text-ivory/60">
+            <span className="whitespace-nowrap text-[10px] uppercase tracking-[0.22em] text-ivory/60">
               {dict.nav.institute}
             </span>
           </span>
         </Link>
 
-        <div className="hidden xl:flex items-center gap-1 flex-nowrap">
+        {/* Menu desktop */}
+        <div className="hidden flex-row items-center gap-x-1 xl:flex">
           {navigation.map((item) =>
             item.children ? (
               <div
@@ -175,14 +180,14 @@ export function Navbar({
               >
                 <Link
                   href={item.href}
-                  className="flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-ivory/85 transition-colors hover:text-gold"
+                  className="flex flex-row items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-ivory/85 transition-colors hover:text-gold"
                   aria-haspopup="true"
                   aria-expanded={mega === item.label}
                 >
                   {item.label}
                   <ChevronDown
                     className={cn(
-                      "h-3.5 w-3.5 transition-transform",
+                      "h-3.5 w-3.5 shrink-0 transition-transform duration-200",
                       mega === item.label && "rotate-180"
                     )}
                     aria-hidden
@@ -190,18 +195,18 @@ export function Navbar({
                 </Link>
                 <div
                   className={cn(
-                    "absolute left-0 top-full w-64 pt-2 transition-all duration-200",
+                    "absolute left-0 top-full z-50 min-w-56 pt-2 transition-[opacity,visibility] duration-200",
                     mega === item.label
-                      ? "visible opacity-100 translate-y-0"
-                      : "invisible opacity-0 -translate-y-1"
+                      ? "visible opacity-100"
+                      : "invisible opacity-0"
                   )}
                 >
-                  <div className="rounded-lg border border-gold/20 bg-brown-dark/95 backdrop-blur-md shadow-xl shadow-black/50 p-2">
+                  <div className="rounded-lg border border-gold/20 bg-brown-dark/95 p-2 shadow-xl shadow-black/50 backdrop-blur-md">
                     {item.children.map((child) => (
                       <Link
                         key={child.href}
                         href={child.href}
-                        className="block rounded-md px-3 py-2.5 text-sm text-ivory/80 transition-colors hover:bg-gold/10 hover:text-gold"
+                        className="block whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ivory/80 transition-colors hover:bg-gold/10 hover:text-gold"
                       >
                         {child.label}
                       </Link>
@@ -221,7 +226,8 @@ export function Navbar({
           )}
         </div>
 
-        <div className="hidden xl:flex items-center gap-2 flex-nowrap">
+        {/* Ações desktop */}
+        <div className="hidden shrink-0 flex-row items-center gap-x-3 xl:flex">
           <LanguageSelector
             locale={locale}
             label={dict.a11y.language}
@@ -243,10 +249,11 @@ export function Navbar({
           </Link>
         </div>
 
+        {/* Hambúrguer */}
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center justify-center rounded-md p-2 text-ivory xl:hidden"
+          className="inline-flex shrink-0 items-center justify-center rounded-md p-2 text-ivory transition-colors hover:text-gold xl:hidden"
           aria-expanded={open}
           aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
         >
@@ -257,17 +264,17 @@ export function Navbar({
       {/* Menu mobile */}
       <div
         className={cn(
-          "xl:hidden fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto bg-charcoal/97 backdrop-blur-lg transition-all duration-300",
+          "absolute inset-x-0 top-full z-40 max-h-[calc(100svh-4.5rem)] overflow-y-auto bg-charcoal/95 backdrop-blur-lg transition-all duration-300 xl:hidden",
           open ? "visible opacity-100" : "invisible opacity-0"
         )}
       >
-        <div className="px-4 py-6 space-y-1">
+        <div className="space-y-1 px-4 py-6 sm:px-6">
           {navigation.map((item) => (
             <div key={item.label}>
               <Link
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-md px-3 py-3 text-base font-medium text-ivory/90 hover:bg-gold/10 hover:text-gold"
+                className="block whitespace-nowrap rounded-md px-3 py-3 text-base font-medium text-ivory/90 transition-colors hover:bg-gold/10 hover:text-gold"
               >
                 {item.label}
               </Link>
@@ -278,7 +285,7 @@ export function Navbar({
                       key={child.href}
                       href={child.href}
                       onClick={() => setOpen(false)}
-                      className="block rounded-md px-3 py-2.5 text-sm text-ivory/70 hover:text-gold"
+                      className="block whitespace-nowrap rounded-md px-3 py-2.5 text-sm text-ivory/70 transition-colors hover:text-gold"
                     >
                       {child.label}
                     </Link>

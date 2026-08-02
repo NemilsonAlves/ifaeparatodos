@@ -120,7 +120,7 @@ export default async function HomePage({
                   alt="Opelê de Ifá"
                   width={800}
                   height={600}
-                  className="h-full w-full object-cover"
+                  className="aspect-[4/3] w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 to-transparent" />
               </div>
